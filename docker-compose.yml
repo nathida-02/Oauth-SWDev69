@@ -1,0 +1,29 @@
+services:
+  django:
+    build:
+      context: ./django
+      dockerfile: Dockerfile
+    env_file:
+      - ./django/.env
+    ports:
+      - "8001:8000"
+
+  api:
+    build:
+      context: ./react-fast/backend
+      dockerfile: Dockerfile
+    env_file:
+      - ./react-fast/backend/.env
+    ports:
+      - "8010:8000"
+
+  web:
+    build:
+      context: ./react-fast/frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID}
+    ports:
+      - "5173:80"
+    depends_on:
+      - api

@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+google-auth
+pydantic
+python-dotenv
+requests
